@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>career</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+<style>
+
+        .top {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .top h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-balance: balance;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #2f2f2f;
+        }
+
+        .progress-dot.active {
+            background-color: #6c3bff;
+        }
+
+        .progress-line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #6c3bff 0%, #571ffe 100%);
+            border-radius: 2px;
+        }
+
+        .job-listings {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .job-card {
+            background-color: #0d0d0d;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            background-color: #1a1a1a;
+        }
+
+        .job-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .job-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .expand-icon {
+            width: 24px;
+            height: 24px;
+            color: #979797;
+            transition: transform 0.3s ease;
+        }
+
+        .job-card.expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+
+        .job-tag {
+            background-color: #6c3bff;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            color: #979797;
+            font-size: 0.875rem;
+        }
+
+        .job-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .job-card.expanded .job-content {
+            max-height: 2000px;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 40px;
+            padding: 0 24px 24px;
+        }
+
+        .job-main {
+            flex: 1;
+        }
+
+        .job-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .job-description {
+            margin-bottom: 32px;
+        }
+
+        .job-description p {
+            color: #979797;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .job-list {
+            list-style: none;
+        }
+
+        .job-list li {
+            color: #979797;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .job-list li::before {
+            content: '●';
+            color: #6c3bff;
+            position: absolute;
+            left: 0;
+        }
+
+        .share-section {
+            margin-bottom: 24px;
+        }
+
+        .share-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease;
+        }
+        .share-btn i{
+            color: #6C3BFF;
+        }
+
+        .share-btn:hover {
+            opacity: 0.8;
+        }
+          .share-btn i:hover {
+            opacity: 0.8;
+            color: #fff;
+        }
+
+        .share-btn.link { background-color: #2F2F2F; }
+        .share-btn.linkedin { background-color: #2F2F2F; }
+        .share-btn.twitter { background-color: #2F2F2F; }
+        .share-btn.email { background-color: #2F2F2F; }
+
+        .apply-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6c3bff 0%, #571ffe 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: transform 0.2s ease;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .job-details-list {
+            margin-bottom: 24px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            color: #979797;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: #6c3bff;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #571ffe;
+        }
+
+        .action-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .job-details {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .job-sidebar {
+                width: 100%;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .job-meta {
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <style>
+
+.careers-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decorative elements */
+.background-elements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.dot-green {
+  background-color: #30d18a;
+}
+
+.dot-blue {
+  background-color: #0040d8;
+}
+
+.dot-red {
+  background-color: #fe4229;
+}
+
+.dot-gray {
+  background-color: #a6bcbb;
+}
+
+.dot-white {
+  background-color: #ffffff;
+}
+
+.dot-1 {
+  top: 20%;
+  right: 15%;
+  width: 12px;
+  height: 12px;
+}
+
+.dot-2 {
+  top: 35%;
+  right: 8%;
+  width: 8px;
+  height: 8px;
+}
+
+.dot-3 {
+  top: 60%;
+  right: 20%;
+  width: 16px;
+  height: 16px;
+}
+
+.dot-4 {
+  bottom: 25%;
+  right: 12%;
+  width: 12px;
+  height: 12px;
+}
+
+.dot-5 {
+  bottom: 15%;
+  right: 25%;
+  width: 20px;
+  height: 20px;
+}
+
+.dot-6 {
+  top: 45%;
+  right: 35%;
+  width: 8px;
+  height: 8px;
+}
+
+/* Main content */
+.main-content {
+  position: relative;
+  z-index: 10;
+  padding: 64px 32px;
+}
+
+/* Header section */
+.header-section {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.careers-title-container {
+  position: relative;
+  display: inline-block;
+}
+
+.careers-title {
+  font-size: 120px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #0040d8 0%, #30d18a 50%, #a6bcbb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.overlay-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-title h1 {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  max-width: 600px;
+}
+
+/* Content grid */
+.content-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* Left content */
+.left-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.join-title {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.description {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 512px;
+}
+
+.navigate-text {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  background: linear-gradient(135deg, #0040d8 0%, #6366f1 100%);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+}
+
+/* Right content */
+.right-content {
+  display: flex;
+  justify-content: center;
+}
+
+.team-image-container {
+  position: relative;
+}
+
+.main-image-wrapper {
+  position: relative;
+}
+
+.main-image {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-button-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-button {
+  width: 64px;
+  height: 64px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+}
+
+/* Floating profiles */
+.floating-profile {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.floating-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-1 {
+  top: 32px;
+  right: 32px;
+  width: 64px;
+  height: 64px;
+}
+
+.profile-2 {
+  top: 128px;
+  right: 0;
+  width: 48px;
+  height: 48px;
+}
+
+.profile-3 {
+  bottom: 128px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+}
+
+.profile-4 {
+  bottom: 32px;
+  right: 64px;
+  width: 48px;
+  height: 48px;
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+  .careers-title {
+    font-size: 180px;
+  }
+
+  .overlay-title h1 {
+    font-size: 60px;
+  }
+
+  .join-title {
+    font-size: 60px;
+  }
+
+  .main-image {
+    width: 384px;
+    height: 384px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+  </style>
+
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+       <a href="index.html" class="logo" aria-label="techon home">
+         <img style="width: 150px;" src="images/Techon white Single 1.png" alt="">
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html" >Home</a>
+          <a href="about.html" >About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html" aria-current="page">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileNav" class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+            <a href="index.html" >Home</a>
+          <a href="about.html" >About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html" aria-current="page">Careers</a>
+          <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+
+     <img style="position: absolute;
+    width: 598px;
+    right: 1310px;
+    bottom: -163px;
+    z-index: -10;" src="images/techpos bglogo.png" alt="">
+    <img style="    position: absolute;
+    width: 598px;
+    right: 0px;
+    bottom: -500px;
+    z-index: 9999;" src="images/Techon whitebg Single.png" alt="">
+
+     <div class="careers-container">
+        <!-- Background decorative elements -->
+        <div class="background-elements">
+            <div class="dot dot-green dot-1"></div>
+            <div class="dot dot-blue dot-2"></div>
+            <div class="dot dot-red dot-3"></div>
+            <div class="dot dot-blue dot-4"></div>
+            <div class="dot dot-gray dot-5"></div>
+            <div class="dot dot-white dot-6"></div>
+        </div>
+
+        <!-- Main content container -->
+        <div class="main-content">
+            <!-- CAREERS header with gradient background -->
+            <div class="header-section">
+                <div class="careers-title-container">
+                    <div class="careers-title">CAREERS</div>
+                    <div class="overlay-title">
+                        <h1>Be a Part of Our Journey</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main content grid -->
+            <div class="content-grid">
+                <!-- Left content -->
+                <div class="left-content">
+                    <h2 class="join-title">Join the team</h2>
+
+                    <p class="description">
+                        Visioncraft is an employee-centred company that looks after every employee, gives autonomy to make
+                        choices, supports self-development and career growth. Our development team is always in search of talented
+                        individuals to join our employee-centred culture.
+                    </p>
+
+                    <p class="navigate-text">Navigate below to see our current open positions!</p>
+
+                   <a href="#down"> <button class="cta-button" onclick="scrollToPositions()">
+                        Open positions
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M7 10L12 15L17 10"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </button></a>
+                </div>
+
+                <!-- Right content - Team image with floating profiles -->
+                <div class="right-content">
+                    <div class="team-image-container">
+                        <!-- Main circular image -->
+                        <div class="main-image-wrapper">
+                            <div class="main-image">
+                                <img src="images/h1-service-1.webp" alt="Team collaboration">
+                            </div>
+
+                            <!-- Play button overlay -->
+                            <div class="play-button-overlay">
+                                <div class="play-button" onclick="playVideo()">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 5V19L19 12L8 5Z" fill="#070707" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating profile images -->
+                        <div class="floating-profile profile-1">
+                            <img src="images/h1-service-1.webp" alt="Team member">
+                        </div>
+
+                        <div class="floating-profile profile-2">
+                            <img src="images/h1-service-1.webp" alt="Team member">
+                        </div>
+
+                        <div class="floating-profile profile-3">
+                            <img src="images/h1-service-1.webp" alt="Team member">
+                        </div>
+
+                        <div class="floating-profile profile-4">
+                            <img src="images/h1-service-1.webp" alt="Team member">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 140px; " class="container">
+        <section class="top" id="down">
+            <h1>Opened Positions</h1>
+            <div class="progress-indicator">
+                <div class="progress-dot active"></div>
+                <div class="progress-line"></div>
+                <div class="progress-dot"></div>
+            </div>
+        </section>
+
+        <div class="job-listings">
+            <!-- Job Card 1 - Head of Product -->
+            <div class="job-card" data-job-id="1">
+                <div class="job-header">
+                    <div class="job-info">
+                        <svg class="expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        <span class="job-tag">Marketing</span>
+                        <h3 class="job-title">Head of Product</h3>
+                    </div>
+                    <div class="job-meta">
+                        <span>Bandung</span>
+                        <span>Full Time</span>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <div class="job-details">
+                        <div class="job-main">
+                            <div class="job-description">
+                                <p>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper. Suspendisse eleifend nunc non varius rhoncus. Nam posuere accumsan porta.</p>
+                            </div>
+                            
+                            <div class="section-title">Job Description</div>
+                            <ul class="job-list">
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                            </ul>
+                            
+                            <div class="section-title" style="margin-top: 32px;">Requirements</div>
+                            <ul class="job-list">
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                                <li>Type Pellentesque ullamcorper aliquet ultrices. Aenean facilisis vitae purus facilisis semper.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="job-sidebar">
+                            <div class="share-section">
+                                <div class="share-title">Share</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn link"><i class="fa-solid fa-link"></i></button>
+                                    <button class="share-btn linkedin"><i class="fa-brands fa-linkedin"></i></button>
+                                    <button class="share-btn twitter"><i class="fa-brands fa-twitter"></i></button>
+                                    <button class="share-btn email"><i class="fa-solid fa-envelope"></i></button>
+                                </div>
+                            </div>
+                            
+                            <button class="apply-btn">Apply Now</button>
+                            
+                            <div class="job-details-list">
+                                <div class="detail-item">
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">Calicut</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Type</span>
+                                    <span class="detail-value">Full Time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Qualification</span>
+                                    <span class="detail-value">Calicut</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Posted</span>
+                                    <span class="detail-value">22 July 2025</span>
+                                </div>
+                            </div>
+                            
+                            <button class="action-btn">
+                                Ask for more help
+                                <span>→</span>
+                            </button>
+                            <button class="action-btn">
+                                About Company
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Card 2 - Senior Developer -->
+            <div class="job-card" data-job-id="2">
+                <div class="job-header">
+                    <div class="job-info">
+                        <svg class="expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        <span class="job-tag">Engineering</span>
+                        <h3 class="job-title">Senior Developer</h3>
+                    </div>
+                    <div class="job-meta">
+                        <span>Jakarta</span>
+                        <span>Full Time</span>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <div class="job-details">
+                        <div class="job-main">
+                            <div class="job-description">
+                                <p>We are looking for an experienced Senior Developer to join our engineering team. You will be responsible for developing scalable web applications and mentoring junior developers.</p>
+                            </div>
+                            
+                            <div class="section-title">Job Description</div>
+                            <ul class="job-list">
+                                <li>Develop and maintain high-quality web applications using modern technologies</li>
+                                <li>Collaborate with cross-functional teams to define and implement new features</li>
+                                <li>Mentor junior developers and conduct code reviews</li>
+                                <li>Optimize application performance and ensure scalability</li>
+                            </ul>
+                            
+                            <div class="section-title" style="margin-top: 32px;">Requirements</div>
+                            <ul class="job-list">
+                                <li>5+ years of experience in web development</li>
+                                <li>Proficiency in React, Node.js, and TypeScript</li>
+                                <li>Experience with cloud platforms (AWS, GCP, or Azure)</li>
+                                <li>Strong problem-solving skills and attention to detail</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="job-sidebar">
+                            <div class="share-section">
+                                <div class="share-title">Share</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn link">🔗</button>
+                                    <button class="share-btn linkedin">💼</button>
+                                    <button class="share-btn twitter">🐦</button>
+                                    <button class="share-btn email">✉️</button>
+                                </div>
+                            </div>
+                            
+                            <button class="apply-btn">Apply Now</button>
+                            
+                            <div class="job-details-list">
+                                <div class="detail-item">
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">Jakarta</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Type</span>
+                                    <span class="detail-value">Full Time</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Qualification</span>
+                                    <span class="detail-value">Bachelor's Degree</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Posted</span>
+                                    <span class="detail-value">20 July 2025</span>
+                                </div>
+                            </div>
+                            
+                            <button class="action-btn">
+                                Ask for more help
+                                <span>→</span>
+                            </button>
+                            <button class="action-btn">
+                                About Company
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Card 3 - UX Designer -->
+            <div class="job-card" data-job-id="3">
+                <div class="job-header">
+                    <div class="job-info">
+                        <svg class="expand-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                        <span class="job-tag">Design</span>
+                        <h3 class="job-title">UX Designer</h3>
+                    </div>
+                    <div class="job-meta">
+                        <span>Surabaya</span>
+                        <span>Remote</span>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <div class="job-details">
+                        <div class="job-main">
+                            <div class="job-description">
+                                <p>Join our design team as a UX Designer and help create intuitive, user-centered digital experiences. You'll work closely with product managers and developers to bring ideas to life.</p>
+                            </div>
+                            
+                            <div class="section-title">Job Description</div>
+                            <ul class="job-list">
+                                <li>Design user interfaces and experiences for web and mobile applications</li>
+                                <li>Conduct user research and usability testing</li>
+                                <li>Create wireframes, prototypes, and high-fidelity designs</li>
+                                <li>Collaborate with development teams to ensure design implementation</li>
+                            </ul>
+                            
+                            <div class="section-title" style="margin-top: 32px;">Requirements</div>
+                            <ul class="job-list">
+                                <li>3+ years of experience in UX/UI design</li>
+                                <li>Proficiency in Figma, Sketch, or Adobe Creative Suite</li>
+                                <li>Strong portfolio demonstrating design thinking process</li>
+                                <li>Experience with user research methodologies</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="job-sidebar">
+                            <div class="share-section">
+                                <div class="share-title">Share</div>
+                                <div class="share-buttons">
+                                    <button class="share-btn link">🔗</button>
+                                    <button class="share-btn linkedin">💼</button>
+                                    <button class="share-btn twitter">🐦</button>
+                                    <button class="share-btn email">✉️</button>
+                                </div>
+                            </div>
+                            
+                            <button class="apply-btn">Apply Now</button>
+                            
+                            <div class="job-details-list">
+                                <div class="detail-item">
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">Surabaya</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Type</span>
+                                    <span class="detail-value">Remote</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Qualification</span>
+                                    <span class="detail-value">Bachelor's Degree</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Posted</span>
+                                    <span class="detail-value">18 July 2025</span>
+                                </div>
+                            </div>
+                            
+                            <button class="action-btn">
+                                Ask for more help
+                                <span>→</span>
+                            </button>
+                            <button class="action-btn">
+                                About Company
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <button class="primary-button" type="button" aria-label="Request a quote">
+              <span>Request a quote</span>
+              <svg width="18" height="18" viewBox="0 极 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Company</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="#">Branding</a></li>
+              <li><a href="#">Exprince design</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Other</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+             <i class="fa-brands fa-twitter" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+             <i class="fa-brands fa-facebook" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff;"></i>
+            </a>
+          </div>
+          <p class="copyright-text">Copyright © <span id="current-year">2025</span> Techon. All rights reserved</p>
+        </section>
+      </div>
+    </main>
+
+
+    <script>
+  // Function to handle scroll to positions section
+function scrollToPositions() {
+  // Add smooth scroll behavior or redirect to positions page
+  console.log("Navigating to open positions...")
+  // You can implement actual navigation logic here
+  // For example: window.location.href = '#positions';
+}
+
+// Function to handle video play
+function playVideo() {
+  console.log("Playing team video...")
+  // You can implement video modal or redirect logic here
+  // For example: open a modal with embedded video
+}
+
+// Add some interactive animations on load
+document.addEventListener("DOMContentLoaded", () => {
+  // Animate floating profiles
+  const profiles = document.querySelectorAll(".floating-profile")
+  profiles.forEach((profile, index) => {
+    profile.style.animation = `float ${3 + index * 0.5}s ease-in-out infinite`
+  })
+
+  // Add floating animation keyframes
+  const style = document.createElement("style")
+  style.textContent = `
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    `
+  document.head.appendChild(style)
+})
+
+</script>
+<script>
+        // Handle job card expansion
+        document.addEventListener('DOMContentLoaded', function() {
+            const jobCards = document.querySelectorAll('.job-card');
+            
+            jobCards.forEach(card => {
+                const header = card.querySelector('.job-header');
+                
+                header.addEventListener('click', function() {
+                    // Close all other cards
+                    jobCards.forEach(otherCard => {
+                        if (otherCard !== card) {
+                            otherCard.classList.remove('expanded');
+                        }
+                    });
+                    
+                    // Toggle current card
+                    card.classList.toggle('expanded');
+                });
+            });
+
+            // Handle apply button clicks
+            const applyButtons = document.querySelectorAll('.apply-btn');
+            applyButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const jobCard = this.closest('.job-card');
+                    const jobTitle = jobCard.querySelector('.job-title').textContent;
+                    alert(`Applying for: ${jobTitle}`);
+                });
+            });
+
+            // Handle share button clicks
+            const shareButtons = document.querySelectorAll('.share-btn');
+            shareButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const platform = this.classList[1];
+                    console.log(`[v0] Sharing on ${platform}`);
+                    alert(`Sharing on ${platform}`);
+                });
+            });
+
+            // Handle action button clicks
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const action = this.textContent.trim().replace('→', '').trim();
+                    console.log(`[v0] Action clicked: ${action}`);
+                    alert(`${action} clicked`);
+                });
+            });
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

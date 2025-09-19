@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services</title>
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/about.css" />
+  </head>
+  <body>
+    <style>
+      .page-wrapper {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .primary-title {
+        font-size: 3rem;
+        font-weight: 400;
+        margin-bottom: 4rem;
+        text-wrap: balance;
+      }
+
+      .offerings-container {
+        position: relative;
+      }
+
+      .offering-card {
+        border-bottom: 1px solid #333333;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .offering-card:hover {
+        background-color: #272727;
+        border-radius: 40px;
+        padding: 0 15px;
+      }
+
+      .offering-card:last-child {
+        border-bottom: none;
+      }
+
+      .offering-details {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3rem 0;
+        gap: 2rem;
+        position: relative;
+        z-index: 10;
+        
+      }
+
+      .offering-info {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .offering-name {
+        font-size: 2.5rem;
+        font-weight: 400;
+      }
+
+      .offering-description {
+        color: #666666;
+        font-size: 1.125rem;
+        line-height: 1.7;
+      }
+
+      .offering-toggle {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        border: 1px solid #333333;
+        background: transparent;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .offering-toggle:hover {
+        background: white;
+        color: #070707;
+      }
+
+      .toggle-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      .preview-box {
+        position: absolute;
+        right: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .preview-box.visible {
+        opacity: 1;
+        animation: slideInFromRight 0.5s ease-out;
+      }
+
+      .preview-image {
+        width: 400px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        transform: rotate(5deg);
+        transition: transform 0.3s ease;
+      }
+
+      .preview-image:hover {
+        transform: rotate(0deg);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 5rem;
+        padding-top: 4rem;
+      }
+
+      .metric-item {
+        text-align: center;
+      }
+
+      .metric-value {
+        font-size: 4rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+      }
+
+      .metric-label {
+        color: #666666;
+        font-size: 1.125rem;
+      }
+
+      @keyframes slideInFromRight {
+        from {
+          opacity: 0;
+          transform: translateY(-50%) translateX(1rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(-50%) translateX(0);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .page-wrapper {
+          padding: 4rem 3rem;
+        }
+
+        .primary-title {
+          font-size: 4rem;
+        }
+
+        .offering-name {
+          font-size: 3rem;
+        }
+
+        .offering-toggle {
+          width: 4rem;
+          height: 4rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .page-wrapper {
+          padding: 4rem 5rem;
+        }
+
+        .primary-title {
+          font-size: 60px;
+        }
+
+        .offering-name {
+          font-size: 35px;
+        }
+
+        .metrics-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .metric-item {
+          text-align: left;
+        }
+
+        .metric-value {
+          font-size: 5rem;
+        }
+      }
+
+      @media (max-width: 1023px) {
+        .offering-info {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .preview-box {
+          display: none;
+        }
+      }
+    </style>
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="logo" aria-label="techon home">
+          <img
+            style="width: 150px"
+            src="images/Techon white Single 1.png"
+            alt=""
+          />
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" aria-current="page">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle menu"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobileNav"
+        class="mobile-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <!-- <a href="portfolio.html">Portfolio</a> -->
+        <a href="works.html">Works</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <div class="services-container" style="margin: 115px auto">
+      <!-- Header Content -->
+      <h4 class="services-subheading">Our Services</h4>
+      <h1 class="services-headline">What We Can Offer<br />Today</h1>
+      <p class="services-description">
+        Yet bed any for travelling assistance indulgence unpleasing. Not
+        thoughts all exercise blessing. Indulgence way everything joy.
+      </p>
+      <a href="#" class="services-cta">Free Consultation →</a>
+
+      <!-- Process Timeline with Steps -->
+      <div class="process-timeline">
+        <!-- SVG Path Line -->
+        <img
+          class="process-line-svg"
+          src="images/Vector 335.png"
+          alt=""
+          style="width: 1000px; position: absolute"
+        />
+
+        <div class="process-steps-wrapper">
+          <!-- Step 1 -->
+          <div class="process-step process-step-1">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">1</span>
+            <h3 class="step-title">Project research</h3>
+            <p class="step-description">
+              We offer in-depth research to support project planning and
+              execution, including data collection, feasibility analysis, and
+              insights for informed decision-making.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step process-step-2">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">2</span>
+            <h3 class="step-title">Project Planning</h3>
+            <p class="step-description">
+              We provide structured project planning, including timelines,
+              resource allocation, and risk management, to ensure smooth and
+              successful project execution.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step-3 process-step">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">3</span>
+            <h3 class="step-title">Implementation</h3>
+            <p class="step-description">
+              We ensure smooth and efficient implementation of systems,
+              software, and solutions, handling setup, configuration,
+              integration, and user training for successful deployment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-wrapper">
+      <!-- Main Heading -->
+      <h1 class="primary-title">Our Services And Works</h1>
+
+      <!-- Services List -->
+      <div class="offerings-container">
+        <a href="service-details.html"
+          ><div class="offering-card" data-service="0">
+            <div class="offering-details">
+              <div class="offering-info">
+                <h2 class="offering-name">Software development</h2>
+                <p class="offering-description">
+                  We deliver end-to-end software solutions to enhance business
+                  efficiency and streamline operations. Our services include
+                  standalone, cloud-based, and custom software, along with
+                  specialized systems like HRMS, POS, billing, and accounting
+                  software. Scalable, secure, and tailored to your needs — we
+                  help your business grow smarter.
+                </p>
+              </div>
+              <button class="offering-toggle">
+                <svg
+                  class="toggle-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- <div class="preview-box">
+                    <img src="images/uiuxdesign.jpg" alt="UI/UX Design mockup" class="preview-image">
+                </div> -->
+          </div></a
+        >
+        <a href="web-details.html">
+          <div class="offering-card" data-service="1">
+            <div class="offering-details">
+              <div class="offering-info">
+                <h2 class="offering-name">Web Development</h2>
+                <p class="offering-description">
+                  We create high-quality websites to elevate your online
+                  presence, including static, dynamic, e-commerce, portal, and
+                  catalog websites. With a focus on clean UI/UX design, our
+                  solutions are responsive, scalable, SEO-friendly, and tailored
+                  to meet your business goals.
+                </p>
+              </div>
+              <button class="offering-toggle">
+                <svg
+                  class="toggle-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- <div class="preview-box">
+                    <img src="images/webdevolop.jpg" alt="Web Development mockup" class="preview-image">
+                </div> -->
+          </div></a
+        >
+        <a href="app-details.html">
+          <div class="offering-card" data-service="2">
+            <div class="offering-details">
+              <div class="offering-info">
+                <h2 class="offering-name">App Development</h2>
+                <p class="offering-description">
+                  We build high-performance mobile applications tailored to your
+                  business needs. Our expertise includes Flutter for
+                  cross-platform apps, as well as native Android and iOS
+                  development for optimized performance and user experience.
+                  Whether you need a business app, e-commerce solution, or
+                  custom mobile platform, we deliver secure, scalable, and
+                  user-friendly mobile applications that work seamlessly across
+                  devices.
+                </p>
+              </div>
+              <button class="offering-toggle">
+                <svg
+                  class="toggle-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- <div class="preview-box">
+                    <img src="images/mobileappdev.jpg" alt="Mobile App Development mockup" class="preview-image">
+                </div> -->
+          </div>
+        </a>
+        <a href="digital-details.html">
+          <div class="offering-card" data-service="3">
+            <div class="offering-details">
+              <div class="offering-info">
+                <h2 class="offering-name">Digital Marketing</h2>
+                <p class="offering-description">
+                  Boost your online visibility and reach the right audience with
+                  our targeted digital marketing solutions. We specialize in SEO
+                  (Search Engine Optimization) to improve your website’s
+                  ranking, SMM (Social Media Marketing) to engage users across
+                  platforms, and SEM (Search Engine Marketing) for effective
+                  paid advertising campaigns. Our strategies are data-driven,
+                  results-focused, and tailored to grow your brand online.
+                </p>
+              </div>
+              <button class="offering-toggle">
+                <svg
+                  class="toggle-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- <div class="preview-box">
+                    <img src="images/Software solutions.jpg" alt="Software Solutions mockup" class="preview-image">
+                </div> -->
+          </div>
+        </a>
+        <a href="design-details.html">
+          <div class="offering-card" data-service="4">
+            <div class="offering-details">
+              <div class="offering-info">
+                <h2 class="offering-name">Designing</h2>
+                <p class="offering-description">
+                  We offer creative design solutions that bring your brand to
+                  life. Our services include logo design for strong brand
+                  identity, brochure design for impactful marketing materials,
+                  and poster design to promote your events, products, or
+                  campaigns. Each design is tailored to reflect your vision and
+                  engage your target audience.
+                </p>
+              </div>
+              <button class="offering-toggle">
+                <svg
+                  class="toggle-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7-7l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- <div class="preview-box">
+                    <img src="images/Digital Transformation.jpg" alt="Digital Transformation mockup" class="preview-image">
+                </div> -->
+          </div>
+        </a>
+      </div>
+
+      <!-- Statistics -->
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">30+</div>
+          <div class="metric-label">Project Completed</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">95%</div>
+          <div class="metric-label">Client Satisfaction</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">20+</div>
+          <div class="metric-label">Years of Experience</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">50+</div>
+          <div class="metric-label">Testimonials</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="why-choose-section">
+      <p class="section-subtitle">Why Choose us</p>
+      <h2 class="section-title">Why Choose us ?</h2>
+      <p class="section-description">
+        At Techon Innovations, we blend creativity, technology, and strategy to
+        deliver impactful digital solutions. Our mission is to help businesses
+        grow smarter and faster with innovation at the core.
+      </p>
+
+      <div class="why-choose">
+        <!-- Left: Images -->
+        <div class="image-grid">
+          <img src="images/h2-project-2.webp" alt="Team 1" />
+          <img src="images/h2-project-3.webp" alt="Team 2" />
+          <img src="images/h2-blog-3.webp" alt="Team 3" />
+          <img src="images/h1-service-1.webp" alt="Team 4" />
+        </div>
+
+        <!-- Right: Features -->
+        <div class="features">
+          <div class="feature">
+            <div class="feature-number">01</div>
+            <h3>Expertise & Innovation</h3>
+            <p>
+              Our skilled team brings cutting-edge design and development
+              expertise to create solutions tailored for your business.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">02</div>
+            <h3>Customized Solutions</h3>
+            <p>
+              We don’t believe in one-size-fits-all. Every project is uniquely
+              designed to match your business goals.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">03</div>
+            <h3>Future-Ready Technology</h3>
+            <p>
+              From scalable web platforms to intuitive user experiences, we
+              build solutions that evolve with your business needs.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">04</div>
+            <h3>Trusted Partnership</h3>
+            <p>
+              We work as an extension of your team, ensuring transparency,
+              long-term support, and measurable results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <img
+      style="
+        position: absolute;
+        width: 598px;
+        right: 0px;
+        bottom: -3500px;
+        z-index: 10;
+      "
+      src="images/Techon white Single riht bg.png"
+      alt=""
+    />
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <button
+              class="primary-button"
+              type="button"
+              aria-label="Request a quote"
+            >
+              <span>Request a quote</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 极 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h12m0 0-5-5m5 5-5 5"
+                  stroke="white"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Company</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="#">Branding</a></li>
+              <li><a href="#">Exprince design</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Other</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+              <i class="fa-brands fa-twitter" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-facebook" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff"></i>
+            </a>
+          </div>
+          <p class="copyright-text">
+            Copyright © <span id="current-year">2025</span> Techon. All rights
+            reserved
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const offeringCards = document.querySelectorAll(".offering-card");
+
+        offeringCards.forEach((card) => {
+          const previewBox = card.querySelector(".preview-box");
+
+          card.addEventListener("mouseenter", function () {
+            // Hide all other previews
+            offeringCards.forEach((otherCard) => {
+              if (otherCard !== card) {
+                const otherPreview = otherCard.querySelector(".preview-box");
+                otherPreview.classList.remove("visible");
+              }
+            });
+
+            // Show current preview
+            previewBox.classList.add("visible");
+          });
+
+          card.addEventListener("mouseleave", function () {
+            previewBox.classList.remove("visible");
+          });
+        });
+      });
+    </script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

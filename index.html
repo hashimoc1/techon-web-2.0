@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Techon</title>
+    <link rel="stylesheet" href="style/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+ <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+ <link rel="stylesheet" href="style/loader.css">
+ <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  </head>
+  <body>
+ 
+    <style>
+      /* Background video */
+      .hero video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
+
+      
+    </style>
+    
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="logo" aria-label="techon home">
+          <img
+            style="width: 150px"
+            src="images/Techon white Single 1.png"
+            alt=""
+          />
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle menu"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobileNav"
+        class="mobile-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <!-- <a href="portfolio.html">Portfolio</a> -->
+        <a href="works.html">Works</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <main class="hero fade-right" role="main">
+      <video autoplay muted loop playsinline>
+        <source src="images/mockvideo.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <h1 class="headline text-balance">
+        <span>Innovative IT Solutions for </span>
+        <span>Your Business</span>
+      </h1>
+      <p class="sub">
+       We specialize in crafting cutting-edge digital strategies that elevate brands and drive real, measurable success online.
+
+      </p>
+      <div class="cta-row">
+        <a href="#" class="btn-pill">
+          Free Consultation
+          <span class="badge" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="#" class="btn-pill">
+          View Works
+          <span class="badge" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </main>
+
+    <section data-aos="fade-right"  style="background-color: #070707" >
+      <main class="page-wrapper"> 
+        <div class="container">
+          <img
+            style="
+              position: absolute;
+              width: 598px;
+              right: 1310px;
+              bottom: -163px;
+            "
+            src="images/techpos bglogo.png"
+            alt=""
+          />
+          <img
+            style="
+              position: absolute;
+              width: 598px;
+              right: 0px;
+              bottom: -500px;
+              z-index: 9999;
+            "
+            src="images/Techon whitebg Single.png"
+            alt=""
+          />
+          <p class="section-label ">About Company</p>
+          <h1 class="company-heading">Techon Innovations</h1>
+
+          <section class="company-hero" aria-label="Company overview">
+            <img
+              src="images/about-circle.png"
+              alt="Spinning Circle"
+              class="spin-img"
+            />
+            <!-- Left: image with badge -->
+            <figure class="image-container">
+              <img
+                class="company-image"
+                src="images/aboutimage.png"
+                alt="Techon team collaborating at a table"
+                width="960"
+                height="720"
+              />
+            </figure>
+
+            <!-- Right: value propositions + CTA -->
+            <div class="company-content">
+              <div class="value-propositions">
+                <div class="value-item">
+                  <div class="value-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M8 12l3 3 5-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="muted-text">
+                      Innovative Solutions – Delivering modern web, UI/UX, and
+                      software solutions tailored to client needs.
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="value-item">
+                  <div class="value-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M8 12l3 3 5-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="muted-text">
+                      Creative Design – Blending technology with design to
+                      create user‑friendly and engaging experiences.
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="value-item">
+                  <div class="value-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M8 12l3 3 5-7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="muted-text">
+                      Customer Focused – Committed to quality, scalability, and
+                      client satisfaction in every project.
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <a class="cta-button" href="#" aria-label="Free Consultation">
+                <span>Free Consultation</span>
+                <span class="arrow-chip" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M7 17L17 7M9 7h8v8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+
+    <div class="services-container" data-aos="fade-right">
+      <!-- Header Content -->
+      <h4 class="services-subheading">Our Services</h4>
+      <h1 class="services-headline">What We Can Offer<br />Today</h1>
+      <p class="services-description">
+        Yet bed any for travelling assistance indulgence unpleasing. Not
+        thoughts all exercise blessing. Indulgence way everything joy.
+      </p>
+      <a href="#" class="services-cta">Free Consultation →</a>
+
+      <!-- Process Timeline with Steps -->
+      <div class="process-timeline">
+        <!-- SVG Path Line -->
+        <img
+          class="process-line-svg"
+          src="images/Vector 335.png"
+          alt=""
+          style="width: 1000px; position: absolute"
+        />
+
+        <div class="process-steps-wrapper">
+          <!-- Step 1 -->
+          <div class="process-step process-step-1">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">1</span>
+            <h3 class="step-title">Project research</h3>
+            <p class="step-description">
+              We offer in-depth research to support project planning and
+              execution, including data collection, feasibility analysis, and
+              insights for informed decision-making.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step process-step-2">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">2</span>
+            <h3 class="step-title">Project Planning</h3>
+            <p class="step-description">
+              We provide structured project planning, including timelines,
+              resource allocation, and risk management, to ensure smooth and
+              successful project execution.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step-3 process-step">
+            <div class="step-icon">⬤</div>
+            <span class="step-number">3</span>
+            <h3 class="step-title">Implementation</h3>
+            <p class="step-description">
+              We ensure smooth and efficient implementation of systems,
+              software, and solutions, handling setup, configuration,
+              integration, and user training for successful deployment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img
+      style="position: absolute; width: 500px; right: 1410px; bottom: -2000px"
+      src="images/Techon white Single left.png"
+      alt=""
+    />
+
+    <section data-aos="fade-right"  class="works-container" aria-labelledby="works-heading" >
+      <p class="section-label">Our Works</p>
+      <h1 id="works-heading" class="section-headline text-balance">
+        Excellence from concept<br />to completion
+      </h1>
+
+      <!-- Mobile: Auto slider -->
+      <div class="mobile-carousel" aria-label="Project showcase carousel">
+        <div class="carousel-track" data-track>
+          <article class="carousel-slide project-card">
+            <figure class="project-media">
+              <img
+                src="images/slide1.jpg"
+                alt="TecBarber app mockup on dark terrain"
+              />
+            </figure>
+            <h3 class="project-title">TecBarber</h3>
+            <p class="project-category">Mobile App</p>
+          </article>
+
+          <article class="carousel-slide project-card">
+            <figure class="project-media">
+              <img
+                src="images/slide2.jpg"
+                alt="TecBarber app icon close-up on a phone screen"
+              />
+            </figure>
+            <h3 class="project-title">TecBarber</h3>
+            <p class="project-category">Mobile App</p>
+          </article>
+
+          <article class="carousel-slide project-card">
+            <figure class="project-media">
+              <img
+                src="images/slide3.jpg"
+                alt="Angled iPhone mockup showcasing TecBarber"
+              />
+            </figure>
+            <h3 class="project-title">TecBarber</h3>
+            <p class="project-category">Mobile App</p>
+          </article>
+        </div>
+
+        <div
+          class="carousel-indicators"
+          role="tablist"
+          aria-label="Slide indicators"
+        >
+          <button
+            class="carousel-dot"
+            role="tab"
+            aria-label="Go to slide 1"
+            aria-current="true"
+            data-dot="0"
+          ></button>
+          <button
+            class="carousel-dot"
+            role="tab"
+            aria-label="Go to slide 2"
+            data-dot="1"
+          ></button>
+          <button
+            class="carousel-dot"
+            role="tab"
+            aria-label="Go to slide 3"
+            data-dot="2"
+          ></button>
+        </div>
+      </div>
+
+      <!-- Desktop: Three-column grid with emphasized center card -->
+      <div class="desktop-projects-grid" aria-label="Project showcase grid">
+        <article class="project-card">
+          <figure
+            class="project-media"
+            role="img"
+            aria-label="TecBarber app mockup on dark terrain"
+          >
+            <img src="images/slide4.jpg" alt="" />
+          </figure>
+          <h3 class="project-title">TecBarber</h3>
+          <p class="project-category">Mobile App</p>
+        </article>
+
+        <article class="project-card featured">
+          <figure
+            class="project-media"
+            role="img"
+            aria-label="TecBarber app icon close-up on a phone screen"
+          >
+            <img src="images/slide1.jpg" alt="" />
+          </figure>
+          <h3 class="project-title">TecBarber</h3>
+          <p class="project-category">Mobile App</p>
+        </article>
+
+        <article class="project-card">
+          <figure
+            class="project-media"
+            role="img"
+            aria-label="Angled iPhone mockup showcasing TecBarber"
+          >
+            <img src="images/slide2.jpg" alt="" />
+          </figure>
+          <h3 class="project-title">TecBarber</h3>
+          <p class="project-category">Mobile App</p>
+        </article>
+      </div>
+
+      <div class="cta-container">
+        <a href="works.html">
+          <button class="cta-button" type="button" aria-label="View all works">
+            <span>All Works</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M13 5l7 7-7 7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M20 12H4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg></button
+        ></a>
+      </div>
+
+      <!-- Reference embedding of the provided frame (kept hidden) -->
+      <img
+        class="reference-image"
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Techon_Web-2uhlY0HEb9V41CxDILQKV3L7R0FvPK.png"
+        alt="Reference: Figma frame overview"
+      />
+    </section>
+
+    <section class="why-choose-section" data-aos="zoom-in">
+      <p class="section-subtitle">Why Choose us</p>
+      <h2 class="section-title">Why Choose us ?</h2>
+      <p class="section-description">
+        At Techon Innovations, we blend creativity, technology, and strategy to
+        deliver impactful digital solutions. Our mission is to help businesses
+        grow smarter and faster with innovation at the core.
+      </p>
+
+      <div class="why-choose">
+        <!-- Left: Images -->
+        <div class="image-grid">
+          <img src="images/h2-project-2.webp" alt="Team 1" />
+          <img src="images/h2-project-3.webp" alt="Team 2" />
+          <img src="images/h2-blog-3.webp" alt="Team 3" />
+          <img src="images/h1-service-1.webp" alt="Team 4" />
+        </div>
+
+        <!-- Right: Features -->
+        <div class="features">
+          <div class="feature">
+            <div class="feature-number">01</div>
+            <h3>Expertise & Innovation</h3>
+            <p>
+              Our skilled team brings cutting-edge design and development
+              expertise to create solutions tailored for your business.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">02</div>
+            <h3>Customized Solutions</h3>
+            <p>
+              We don’t believe in one-size-fits-all. Every project is uniquely
+              designed to match your business goals.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">03</div>
+            <h3>Future-Ready Technology</h3>
+            <p>
+              From scalable web platforms to intuitive user experiences, we
+              build solutions that evolve with your business needs.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-number">04</div>
+            <h3>Trusted Partnership</h3>
+            <p>
+              We work as an extension of your team, ensuring transparency,
+              long-term support, and measurable results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <img
+      style="
+        position: absolute;
+        width: 598px;
+        right: 0px;
+        bottom: -3500px;
+        z-index: 10;
+      "
+      src="images/Techon white Single riht bg.png"
+      alt=""
+    />
+
+    <main class="blog-page-container" role="main" >
+      <p class="section-category-label">Our Blog</p>
+      <h1 class="page-main-heading">The latest insights you need to know</h1>
+
+      <section aria-label="Latest articles" class="articles-grid-layout">
+        <!-- Article 1 -->
+        <article class="blog-article-card" data-aos="fade-right">
+          <div
+            class="article-image-container"
+            style="
+              background-image: url('images/1\ \(1\).jpg');
+              background-position: 20% 25%;
+            "
+          >
+            <span class="article-category-tag technology" aria-hidden="true"
+              >Tech</span
+            >
+            <span class="screen-reader-only"
+              >Cover image: abstract teal wave</span
+            >
+          </div>
+          <div class="article-text-content">
+            <h3 class="article-heading">
+              Techon Innovations launches new AI‑driven business solutions
+            </h3>
+            <p class="article-preview-text">
+              Our latest platform integrates artificial intelligence to automate
+              workflows and improve efficiency.
+            </p>
+
+            <div class="article-metadata" aria-label="Published time">
+              <span>10h ago</span>
+              <span class="metadata-separator" aria-hidden="true"></span>
+              <span>News</span>
+            </div>
+
+            <div class="article-engagement-metrics" aria-label="Engagement">
+              <span class="engagement-metric-item" title="Views">
+                <!-- eye -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                32
+              </span>
+              <span class="engagement-metric-item" title="Likes">
+                <!-- heart -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                12
+              </span>
+              <span class="engagement-metric-item" title="Comments">
+                <!-- comment -->
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                2
+              </span>
+              <div class="article-action-container" style="margin-left: auto">
+                <button
+                  class="article-read-more-button"
+                  aria-label="Read more about Techon Innovations launches new AI‑driven business solutions"
+                >
+                  Read More
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="blog-article-card" >
+          <div
+            class="article-image-container"
+            style="
+              background-image: url('images/1\ \(2\).jpg');
+              background-position: 20% 25%;
+            "
+          >
+            <span class="article-category-tag environment" aria-hidden="true"
+              >Environment</span
+            >
+            <span class="screen-reader-only"
+              >Cover image: lightbulb silhouette</span
+            >
+          </div>
+          <div class="article-text-content">
+            <h3 class="article-heading">
+              Driving growth through digital transformation
+            </h3>
+            <p class="article-preview-text">
+              We empower businesses with scalable technology solutions designed
+              to adapt to changing market needs.
+            </p>
+
+            <div class="article-metadata">
+              <span>12h ago</span>
+              <span class="metadata-separator"></span>
+              <span>Insights</span>
+            </div>
+
+            <div class="article-engagement-metrics">
+              <span class="engagement-metric-item" title="Views">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                41
+              </span>
+              <span class="engagement-metric-item" title="Likes">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                21
+              </span>
+              <span class="engagement-metric-item" title="Comments">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                1
+              </span>
+              <div class="article-action-container" style="margin-left: auto">
+                <button
+                  class="article-read-more-button"
+                  aria-label="Read more about Driving growth through digital transformation"
+                >
+                  Read More
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="blog-article-card" >
+          <div
+            class="article-image-container"
+            style="
+              background-image: url('images/1\ \(3\).jpg');
+              background-position: 20% 25%;
+            "
+          >
+            <span class="article-category-tag technology" aria-hidden="true"
+              >Tech</span
+            >
+            <span class="screen-reader-only"
+              >Cover image: cosmic dust texture</span
+            >
+          </div>
+          <div class="article-text-content">
+            <h3 class="article-heading">
+              Building sustainable digital ecosystems
+            </h3>
+            <p class="article-preview-text">
+              We're committed to eco‑friendly practices and solutions that
+              reduce environmental impact.
+            </p>
+
+            <div class="article-metadata">
+              <span>10h ago</span>
+              <span class="metadata-separator"></span>
+              <span>Article</span>
+            </div>
+
+            <div class="article-engagement-metrics">
+              <span class="engagement-metric-item" title="Views">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                34
+              </span>
+              <span class="engagement-metric-item" title="Likes">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                24
+              </span>
+              <span class="engagement-metric-item" title="Comments">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                0
+              </span>
+              <div class="article-action-container" style="margin-left: auto">
+                <button
+                  class="article-read-more-button"
+                  aria-label="Read more about Building sustainable digital ecosystems"
+                >
+                  Read More
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="blog-article-card" >
+          <div
+            class="article-image-container"
+            style="
+              background-image: url('images/1\ \(4\).jpg');
+              background-position: 20% 25%;
+            "
+          >
+            <span class="article-category-tag business" aria-hidden="true"
+              >Business</span
+            >
+            <span class="screen-reader-only"
+              >Cover image: teal nebula pattern</span
+            >
+          </div>
+          <div class="article-text-content">
+            <h3 class="article-heading">
+              Shaping the future of design and technology
+            </h3>
+            <p class="article-preview-text">
+              From UI/UX excellence to advanced software development, we deliver
+              impactful results that transform businesses.
+            </p>
+
+            <div class="article-metadata">
+              <span>14h ago</span>
+              <span class="metadata-separator"></span>
+              <span>Story</span>
+            </div>
+
+            <div class="article-engagement-metrics">
+              <span class="engagement-metric-item" title="Views">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                22
+              </span>
+              <span class="engagement-metric-item" title="Likes">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 极 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                12
+              </span>
+              <span class="engagement-metric-item" title="Comments">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 极 0 1 4-4h10a4 4 0 0 1 4 4v8Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                </svg>
+                2
+              </span>
+              <div class="article-action-container" style="margin-left: auto">
+                <button
+                  class="article-read-more-button"
+                  aria-label="Read more about Shaping the future of design and technology"
+                >
+                  Read More
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <a href="contact.html"><button
+              class="primary-button"
+              type="button"
+              aria-label="Request a quote"
+            >
+              <span>Request a quote</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 极 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h12m0 0-5-5m5 5-5 5"
+                  stroke="white"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button></a>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Pages</h3>
+            <ul class="navigation-list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Service</a></li>
+              <li><a href="works.html">Works</a></li>
+              <li><a href="blogs.html">Blogs</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="service-details.html">Software Development</a></li>
+              <li><a href="web-details.html">Web Development</a></li>
+              <li><a href="app-details.html">App Development</a></li>
+              <li><a href="digital-details.html">Digital Marketing</a></li>
+              <li><a href="design-details.html">Designing</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Socials</h3>
+            <ul class="navigation-list">
+              <li><a href="https://www.instagram.com/techon.ae/?hl=en">instagram</a></li>
+              <li><a href="facebook.com">facebook</a></li>
+              <li><a href="https://www.linkedin.com/company/techoninnovations/posts/?feedView=all">linkedin</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+              <i class="fa-brands fa-twitter" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-facebook" style="color: #fff"></i>
+            </a>
+            <a href="tel:+918089229568" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff"></i>
+            </a>
+            <a href="https://www.instagram.com/techon.ae/?hl=en" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff"></i>
+            </a>
+          </div>
+          <p class="copyright-text">
+            Copyright © <span id="current-year">2025</span> Techon. All rights
+            reserved
+          </p>
+        </section>
+      </div>
+    </main>
+
+
+     <!-- Loader -->
+  <div id="loader">
+    <div class="spinner">
+      <div class="spinner1"></div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    // Hide loader after page load
+    window.addEventListener("load", () => {
+      document.getElementById("loader").classList.add("hidden");
+    });
+  </script>
+
+    <script>
+      // Set current year dynamically to keep the footer fresh
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+    </script>
+    <script src="js/script.js"></script>
+    <script>
+      // Auto slider for mobile view only
+      (function () {
+        const track = document.querySelector("[data-track]");
+        const dots = Array.from(document.querySelectorAll("[data-dot]"));
+        if (!track) return;
+
+        const slidesCount = dots.length;
+        let index = 0;
+        let timerId;
+
+        const mq = window.matchMedia("(min-width:1024px)");
+
+        function update() {
+          track.style.transform = "translateX(" + -index * 100 + "%)";
+          dots.forEach((d, i) =>
+            d.setAttribute("aria-current", i === index ? "true" : "false")
+          );
+        }
+
+        function next() {
+          index = (index + 1) % slidesCount;
+          update();
+        }
+
+        function start() {
+          stop();
+          if (!mq.matches) {
+            timerId = setInterval(next, 3500);
+          }
+        }
+        function stop() {
+          if (timerId) clearInterval(timerId);
+        }
+
+        // Dot navigation
+        dots.forEach((dot, i) => {
+          dot.addEventListener("click", () => {
+            index = i;
+            update();
+            start();
+          });
+        });
+
+        // Pause on hover (mobile may ignore)
+        track.addEventListener("mouseenter", stop);
+        track.addEventListener("mouseleave", start);
+
+        // React to layout changes
+        mq.addEventListener
+          ? mq.addEventListener("change", start)
+          : mq.addListener(start);
+
+        // Init
+        update();
+        start();
+      })();
+    </script>
+    <script>
+      // Optional: tiny enhancement – keyboard "Enter" triggers button click on card
+      document.querySelectorAll(".blog-article-card").forEach((card) => {
+        card.tabIndex = 0;
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const btn = card.querySelector(".article-read-more-button");
+            if (btn) btn.click();
+          }
+        });
+      });
+    </script>
+    <script>
+  AOS.init();
+</script>
+  </body>
+</html>

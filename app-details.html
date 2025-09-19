@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>about</title>
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/service-details.css" />
+  </head>
+  <body>
+    <style>
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    </style>
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="logo" aria-label="techon home">
+          <img
+            style="width: 150px"
+            src="images/Techon white Single 1.png"
+            alt=""
+          />
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle menu"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobileNav"
+        class="mobile-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <!-- <a href="portfolio.html">Portfolio</a> -->
+        <a href="works.html">Works</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <div class="page-container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="content-wrapper">
+          <div class="hero-layout">
+            <div class="hero-content">
+              <div class="services-tag">Services</div>
+              <h1 class="hero-heading">App Development</h1>
+              <p class="hero-text">
+                App development is the process of creating mobile or web
+                applications that solve specific business problems or provide
+                value to users. From concept to deployment, our services cover
+                every stage—including UI/UX design, coding, testing, and
+                launch—ensuring that your app is fast, scalable, secure, and
+                easy to use. We develop apps for iOS, Android, cross-platform,
+                and web environments.
+              </p>
+
+              <!-- Services List -->
+              <div class="services-list">
+                <div class="service-offering">
+                  <div class="service-indicator"></div>
+                  <span>Consulting</span>
+                </div>
+                <div class="service-offering">
+                  <div class="service-indicator"></div>
+                  <span>Concept Design</span>
+                </div>
+                <div class="service-offering">
+                  <div class="service-indicator"></div>
+                  <span>Design Development</span>
+                </div>
+                <div class="service-offering">
+                  <div class="service-indicator"></div>
+                  <span>Design Development</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-image">
+              <div class="image-wrapper">
+                <img src="images/mobileappdev.jpg" alt="Team collaboration" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How We Work Section -->
+      <section class="process-section">
+        <div class="content-wrapper">
+          <h2 class="section-heading">How We Work</h2>
+
+          <div class="process-grid">
+            <div class="process-card">
+              <div class="process-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="process-card-title">Flutter</h3>
+              <p class="process-card-text">
+                Flutter app development enables the creation of
+                high-performance, cross-platform mobile apps from a single
+                codebase—delivering native-like experiences on both Android and
+                iOS with faster development and lower costs.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="process-card-title">Native</h3>
+              <p class="process-card-text">
+                Native app development involves building mobile applications
+                specifically for a single platform—iOS or Android—using
+                platform-specific languages and tools to deliver optimal
+                performance, seamless user experiences, and full access to
+                device features.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="process-card-title">Android</h3>
+              <p class="process-card-text">
+                Android mobile app development is the process of creating
+                applications for devices running the Android operating system.
+                It involves designing, coding, testing, and deploying apps using
+                languages like Java or Kotlin, and tools like Android Studio, to
+                deliver functional and user-friendly experiences.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="process-card-title">Ios</h3>
+              <p class="process-card-text">
+                iOS mobile app development is the process of creating
+                applications for Apple devices such as iPhones and iPads. It
+                involves using programming languages like Swift or Objective-C
+                and tools like Xcode to build high-performance, user-friendly
+                apps that run on the iOS operating system.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Clients Section with Infinity Scroll -->
+      <section class="clients">
+        <div class="content-wrapper">
+          <div class="clients-header">
+            <h2 class="clients-title">Our Clients</h2>
+            <p class="clients-subtitle">
+              We have been working with some Fortune 500+ clients
+            </p>
+          </div>
+
+          <div class="clients-scroll-wrapper">
+            <div class="clients-scroll-content" id="clientsScroll">
+              <!-- First set of logos -->
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/techpos logo copy1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+
+              <div class="client-item">
+                <div class="logo-container">
+                  <img
+                    style="width: 150px"
+                    src="images/Techon white Single 1.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="layout-wrapper">
+      <!-- Left Section - Intro -->
+      <div class="intro-block">
+        <div class="intro-header">
+          <div class="intro-label">OUR REALM</div>
+          <div class="intro-divider"></div>
+        </div>
+        <h1 class="intro-heading">We help business to evolve & grow.</h1>
+      </div>
+
+      <!-- Right Section - Services -->
+      <div class="services-wrapper">
+        <!-- Service Card 1 -->
+        <div class="service-box">
+          <div class="service-header">
+            <div class="service-tag">CODING</div>
+            <div class="service-divider"></div>
+          </div>
+          <div class="service-details">
+            <h3 class="service-heading">Web & App Development</h3>
+            <p class="service-text">
+              The most sought-after Web designing company in Techon made web and
+              mobile solutions that help grow your business.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="service-box">
+          <div class="service-header">
+            <div class="service-tag">CAMPAIGNS</div>
+            <div class="service-divider"></div>
+          </div>
+          <div class="service-details">
+            <h3 class="service-heading">SEO & Digital Marketing</h3>
+            <p class="service-text">
+              Enhance your digital presence and escalate the search rankings for
+              your website to reach out to a bigger crowd.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="service-box">
+          <div class="service-header">
+            <div class="service-tag">DESIGN</div>
+            <div class="service-divider"></div>
+          </div>
+          <div class="service-details">
+            <h3 class="service-heading">Branding & Promotion</h3>
+            <p class="service-text">
+              Create/ give a trendy makeover to your brand through our designs
+              and have promoted to reach the right audience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="service-box">
+          <div class="service-header">
+            <div class="service-tag">SYSTEM</div>
+            <div class="service-divider"></div>
+          </div>
+          <div class="service-details">
+            <h3 class="service-heading">E-commerce & Software Solutions</h3>
+            <p class="service-text">
+              Custom-made software & E-commerce platforms precisely matching
+              with your needs and serve the purpose.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <button
+              class="primary-button"
+              type="button"
+              aria-label="Request a quote"
+            >
+              <span>Request a quote</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 极 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h12m0 0-5-5m5 5-5 5"
+                  stroke="white"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Company</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="#">Branding</a></li>
+              <li><a href="#">Exprince design</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Other</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+              <i class="fa-brands fa-twitter" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-facebook" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff"></i>
+            </a>
+          </div>
+          <p class="copyright-text">
+            Copyright © <span id="current-year">2025</span> Techon. All rights
+            reserved
+          </p>
+        </section>
+      </div>
+    </main>
+    <script src="js/script.js"></script>
+  </body>
+</html>

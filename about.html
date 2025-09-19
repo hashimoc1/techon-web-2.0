@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>about</title>
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/about.css" />
+  </head>
+  <body>
+
+    <style>
+
+@media (min-width: 768px) {
+.value-item h3{
+margin: 0 !important;
+      }
+      .value-items h3 {
+  margin: 15px -227px 6px 20px;
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+}
+      
+    </style>
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="logo" aria-label="techon home">
+          <img
+            style="width: 150px"
+            src="images/Techon white Single 1.png"
+            alt=""
+          />
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle menu"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobileNav"
+        class="mobile-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="services.html">Services</a>
+        <!-- <a href="portfolio.html">Portfolio</a> -->
+        <a href="works.html">Works</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+    <section style="background-color: #070707">
+      <main class="page-wrapperer" style="padding: 100px 20px 80px">
+        <div class="container">
+          <img
+            style="
+              position: absolute;
+              width: 598px;
+              right: 1310px;
+              bottom: -163px;
+            "
+            src="images/techpos bglogo.png"
+            alt=""
+          />
+          <img
+            style="
+              position: absolute;
+              width: 598px;
+              right: 0px;
+              bottom: -500px;
+              z-index: 0;
+            "
+            src="images/Techon whitebg Single.png"
+            alt=""
+          />
+          <p class="section-label">About Company</p>
+          <h1 class="company-heading">Techon Innovations</h1>
+
+          <section class="company-hero" aria-label="Company overview">
+            <img
+              style="top: 446px"
+              src="images/about-circle.png"
+              alt="Spinning Circle"
+              class="spin-img"
+            />
+            <!-- Left: image with badge -->
+            <figure class="image-container">
+              <img
+                class="company-image"
+                src="images/aboutimage.png"
+                alt="Techon team collaborating at a table"
+                width="960"
+                height="720"
+              />
+            </figure>
+
+            <!-- Right: value propositions + CTA -->
+            <div class="company-content">
+              <div class="value-propositions">
+                <div class="value-items">
+                  <div class="value-ico" aria-hidden="true">
+                    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 12l3 3 5-7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg> -->
+                  </div>
+                  <div>
+                    <h3
+                      class="muted-text"
+                      style="font-weight: 400; line-height: 2; " 
+                    >
+                      <span style="margin-left: 30px;"> <span style="font-weight: 700   ;">T</span>echon Innovation  is a dynamic software company based in
+                      Abu Dhabi, UAE, </span> committed to accelerating digital
+                      transformation through smart, scalable, and innovative
+                      technology solutions. Since our founding in 2022, we’ve
+                      helped businesses across industries harness the power of
+                      custom software to streamline operations, enhance customer
+                      experiences, and drive sustainable growth.<br />
+                      From intuitive mobile applications and high-performance
+                      web platforms to IoT integrations and user-centric
+                      designs, our team delivers end-to-end solutions tailored
+                      to each client’s unique goals. By combining cutting-edge
+                      technology with strategic insight, we turn complex
+                      business challenges into powerful digital products.
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <a class="cta-button" href="#" aria-label="Free Consultation">
+              <span>Free Consultation</span>
+              <span class="arrow-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a> -->
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+    <div class="workflow-container">
+      <h1 class="workflow-headline">
+        Seamless, Flexible, and Efficient Workflow
+      </h1>
+
+      <div class="workflow-step">
+        <div class="step-visual">
+          <img
+            src="images/uiuxdesign.jpg"
+            alt="Two business professionals collaborating"
+          />
+        </div>
+        <div class="step-content">
+          <h2 class="step-title">Designing</h2>
+          <p class="step-description">
+            We craft intuitive and visually engaging designs that focus on user
+            experience. Every interface is created to be simple, elegant, and
+            aligned with your brand identity.
+          </p>
+        </div>
+      </div>
+
+      <div class="workflow-step reversed-layout">
+        <div class="step-visual">
+          <img
+            src="images/mobileappdev.jpg"
+            alt="Two people working together at laptop"
+          />
+        </div>
+        <div class="step-content">
+          <h2 class="step-title">Development</h2>
+          <p class="step-description">
+            From web applications to mobile platforms, our development process
+            ensures scalable, secure, and high-performing solutions tailored to
+            your business needs.
+          </p>
+        </div>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-visual">
+          <img
+            src="images/Digital Transformation.jpg"
+            alt="Business meeting with people discussing around table"
+          />
+        </div>
+        <div class="step-content">
+          <h2 class="step-title">Research</h2>
+          <p class="step-description">
+            In the field of technology, research focuses on exploring emerging
+            trends, testing new ideas, and developing innovative solutions. At
+            Techon Innovation, we conduct research to drive digital
+            transformation
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <button
+              class="primary-button"
+              type="button"
+              aria-label="Request a quote"
+            >
+              <span>Request a quote</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 极 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h12m0 0-5-5m5 5-5 5"
+                  stroke="white"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Company</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="#">Branding</a></li>
+              <li><a href="#">Exprince design</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Other</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+              <i class="fa-brands fa-twitter" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-facebook" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff"></i>
+            </a>
+          </div>
+          <p class="copyright-text">
+            Copyright © <span id="current-year">2025</span> Techon. All rights
+            reserved
+          </p>
+        </section>
+      </div>
+    </main>
+    <script src="js/script.js"></script>
+  </body>
+</html>

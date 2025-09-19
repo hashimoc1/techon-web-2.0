@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>work detail</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/loader.css">
+</head>
+<body>
+
+      <style>
+
+    .case-container {
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .case-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.2) 0%, #000000 50%, rgba(13, 148, 136, 0.2) 100%);
+      z-index: 1;
+    }
+
+    .case-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px; /* increased width */
+      margin: 0 auto;
+      padding: 64px 32px; /* slightly larger padding */
+      display: flex;
+      flex-direction: column;
+      gap: 80px; /* increased spacing */
+    }
+
+    .case-block {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .case-video-box {
+      position: relative;
+      background-color: #6c6c6c;
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .case-video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .case-image-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .case-image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .case-text {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .case-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .case-description {
+      color: #b0b0b0;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .case-content {
+        padding: 80px 20px;
+        gap: 56px;
+      }
+
+      .case-title {
+        font-size: 22px;
+      }
+
+      .case-description {
+        font-size: 15px;
+      }
+    }
+  </style>
+  
+    <header class="container" role="banner">
+      <nav class="nav" aria-label="Primary">
+       <a href="index.html" class="logo" aria-label="techon home">
+         <img style="width: 150px;" src="images/Techon white Single 1.png" alt="">
+        </a>
+
+        <div class="nav-center" id="navCenter">
+          <a href="index.html" >Home</a>
+          <a href="about.html" >About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" aria-label="Call">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.77.57 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.14a2 2 0 0 1 2.11-.45c.84.27 1.71.45 2.61.57A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileNav" class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+            <a href="index.html" >Home</a>
+          <a href="about.html" >About</a>
+          <a href="services.html">Services</a>
+          <!-- <a href="portfolio.html">Portfolio</a> -->
+          <a href="works.html">Works</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+      </div>
+    </header>
+
+     <div class="case-container">
+    <!-- Background Overlay -->
+    <div class="case-overlay"></div>
+
+    <div class="case-content">
+      <!-- Video Section -->
+      <section class="case-block">
+        <div class="case-video-box">
+          <video autoplay muted loop playsinline>
+            <source src="images/techbarbervid.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="case-text">
+          <h2 class="case-title">The Journey to Minimalism: Crafting the 'Wear Minimal' Logo</h2>
+          <p class="case-description">
+            In the world of fashion, where every stitch and seam tells a story, the essence of minimalism speaks
+            volumes through its understated elegance. This was the ethos behind our latest creative adventure with
+            'Wear Minimal', a clothing brand that champions simplicity and sophistication in every piece they
+            create. Our mission was clear: to design a logo that mirrors their philosophy, seamlessly blending style
+            with the art of minimalism.
+          </p>
+        </div>
+      </section>
+
+      <!-- Laptop Section -->
+      <section class="case-block">
+        <div class="case-image-box">
+          <img src="images/slide1.jpg" alt="Laptop displaying food delivery app">
+        </div>
+
+        <div class="case-text">
+          <h2 class="case-title">The Journey to Minimalism: Crafting the 'Wear Minimal' Logo</h2>
+          <p class="case-description">
+            In the world of fashion, where every stitch and seam tells a story, the essence of minimalism speaks
+            volumes through its understated elegance. This was the ethos behind our latest creative adventure with
+            'Wear Minimal', a clothing brand that champions simplicity and sophistication in every piece they
+            create. Our mission was clear: to design a logo that mirrors their philosophy, seamlessly blending style
+            with the art of minimalism.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tablet Section -->
+      <section class="case-block">
+        <div class="case-image-box">
+          <img src="images/slide2.jpg" alt="Hands using tablet with food delivery app">
+        </div>
+
+        <div class="case-text">
+          <h2 class="case-title">The Journey to Minimalism: Crafting the 'Wear Minimal' Logo</h2>
+          <p class="case-description">
+            In the world of fashion, where every stitch and seam tells a story, the essence of minimalism speaks
+            volumes through its understated elegance. This was the ethos behind our latest creative adventure with
+            'Wear Minimal', a clothing brand that champions simplicity and sophistication in every piece they
+            create. Our mission was clear: to design a logo that mirrors their philosophy, seamlessly blending style
+            with the art of minimalism.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+    <main class="main-page-wrapper" aria-labelledby="get-started">
+      <div class="background-effects" aria-hidden="true"></div>
+
+      <div class="page-container">
+        <footer class="page-header">
+          <div>
+            <h1 id="get-started" class="main-heading">Get started now!</h1>
+            <p class="subheading">It takes less than a minute of your time.</p>
+          </div>
+
+          <div class="call-to-action-container">
+            <button class="primary-button" type="button" aria-label="Request a quote">
+              <span>Request a quote</span>
+              <svg width="18" height="18" viewBox="0 极 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </footer>
+
+        <section class="footer-navigation" aria-label="Site links">
+          <nav class="navigation-column" aria-labelledby="company">
+            <h3 id="company">Company</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="service">
+            <h3 id="service">Service</h3>
+            <ul class="navigation-list">
+              <li><a href="#">Branding</a></li>
+              <li><a href="#">Exprince design</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <nav class="navigation-column" aria-labelledby="other">
+            <h3 id="other">Other</h3>
+            <ul class="navigation-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Service</a></li>
+              <li><a href="#">Industry</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="navigation-column contact-info" aria-labelledby="contact">
+            <h3 id="contact">Contact</h3>
+            <p><a href="mailto:info@techon.com">info@techon.com</a></p>
+            <p><a href="tel:+918089229568">+91 8089229568</a></p>
+            <p class="text-muted">Techon Innovations LLP |</p>
+            <p class="text-muted">Software Company</p>
+          </div>
+        </section>
+
+        <section class="footer-bottom">
+          <div class="social-links" aria-label="Social links">
+            <a href="#" aria-label="Twitter">
+             <i class="fa-brands fa-twitter" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="Facebook">
+             <i class="fa-brands fa-facebook" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="watsapp">
+              <i class="fa-brands fa-whatsapp" style="color: #fff;"></i>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" style="color: #fff;"></i>
+            </a>
+          </div>
+          <p class="copyright-text">Copyright © <span id="current-year">2025</span> Techon. All rights reserved</p>
+        </section>
+      </div>
+    </main>
+
+    <div id="loader">
+    <div class="spinner">
+      <div class="spinner1"></div>
+    </div>
+  </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
